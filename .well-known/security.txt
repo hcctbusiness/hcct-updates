@@ -1,0 +1,5 @@
+Contact: mailto:security@hcctbusiness.com
+Expires: 2027-12-13T00:00:00.000Z
+Preferred-Languages: en, zh-Hant, zh-Hans
+Canonical: https://hcctbusiness.github.io/hcct-updates/.well-known/security.txt
+Policy: https://hcctbusiness.github.io/hcct-updates/security-disclosure/

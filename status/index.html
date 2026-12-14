@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HCCT System Status</title>
+<style>
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;margin:0;background:#f4f6f8;color:#12212e}
+main{max-width:760px;margin:0 auto;padding:32px 20px 56px}
+h1{color:#0b2a4a;font-size:28px;margin:0 0 4px}.sub{color:#4a5a68;margin:0 0 24px}
+.card{background:#fff;border:1px solid #d8e0e7;border-radius:10px;padding:6px 20px}
+table{width:100%;border-collapse:collapse}td{padding:14px 4px;border-bottom:1px solid #e6ecf1}
+tr:last-child td{border-bottom:none}.st{text-align:right;font-weight:600;color:#0f6b5c;white-space:nowrap}
+.st.degraded{color:#9a6a00}.st.outage{color:#b3261e}.st.maintenance{color:#0b2a4a}
+.note{background:#eef4f7;border-left:4px solid #0f6b5c;padding:14px 18px;border-radius:6px;text-align:justify}
+.incident{border-top:1px solid #e6ecf1;padding:12px 0}.meta{color:#4a5a68;font-size:13px}
+footer{color:#4a5a68;font-size:13px;margin-top:24px}a{color:#0f6b5c}
+</style></head><body><main>
+<h1>HCCT System Status</h1>
+<p class="sub">系統狀態 · 系统状态 — <span id="updated">Loading…</span></p>
+<div class="card"><table id="components" aria-label="Service components"></table></div>
+<p class="note"><strong>Your records are never locked.</strong> If activation
+verification or licence issuance is unavailable, your installed HCCT software
+keeps working and your records remain readable and exportable. Activation
+checks complete automatically when service returns, within the offline grace
+period stated in your licence. 您的記錄永遠不會被鎖定。您的记录永远不会被锁定。</p>
+<h2>Incidents</h2><div id="incidents"><p>No incidents reported.</p></div>
+<footer>Support: <a href="mailto:support@hcctbusiness.com">support@hcctbusiness.com</a>
+· Security reports: <a href="mailto:security@hcctbusiness.com">security@hcctbusiness.com</a> (receiving alias; replies from harry@hcctbusiness.com)</footer>
+<script>
+const label={operational:"Operational 正常",degraded:"Degraded 受影響",
+ outage:"Outage 中斷",maintenance:"Maintenance 維護"};
+fetch("status.json",{cache:"no-store"}).then(r=>r.json()).then(d=>{
+ document.getElementById("updated").textContent="Last updated "+d.updated_at;
+ document.getElementById("components").innerHTML=d.components.map(c=>
+  "<tr><td>"+c.name_en+"<br><small>"+c.name_zh_hant+" · "+c.name_zh_hans+
+  "</small></td><td class='st "+c.status+"'>"+(label[c.status]||c.status)+
+  "</td></tr>").join("");
+ if(d.incidents&&d.incidents.length){
+  document.getElementById("incidents").innerHTML=d.incidents.map(i=>
+   "<div class='incident'><strong>"+i.title+"</strong><div class='meta'>"+
+   i.started_at+" — "+i.status+"</div><p>"+i.body_en+"</p><p>"+(i.body_zh_hant||"")+
+   "</p><p>"+(i.body_zh_hans||"")+"</p></div>").join("");}
+}).catch(()=>{document.getElementById("updated").textContent=
+ "Status temporarily unavailable — installed software keeps working; records are never locked.";});
+</script></main></body></html>
