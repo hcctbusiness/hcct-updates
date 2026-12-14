@@ -1,0 +1,33 @@
+{
+ "channel": "stable",
+ "compatibility": {},
+ "deferral_max_days": null,
+ "entitlement": {
+  "required": "updates",
+  "security_free": true
+ },
+ "expires_at": "2027-03-14T09:00:05.367980+00:00",
+ "format": "hcct-update-manifest/1",
+ "gxp_notes": "",
+ "gxp_validation_impact": "low",
+ "key_id": "hcct-patent-update-2026-12",
+ "min_version": null,
+ "package": {
+  "filename": "patent-1.0.7.zip",
+  "sha256": "74c38b24d410652ebb866b3b1981a9bba8ac6c150d0a5051dc8ef20fb75d4f02",
+  "size": 269,
+  "url": "https://raw.githubusercontent.com/hcctbusiness/hcct-updates/main/updates/patent/packages/patent-1.0.7.zip"
+ },
+ "product": "patent",
+ "published_at": "2026-12-14T09:00:05.367980+00:00",
+ "release_notes": {
+  "en": "Update channel opened. Version 1.0.7 is the current release; no download is offered yet and no action is needed. Security updates will always be free.",
+  "zh-Hans": "更新通道已开通。版本 1.0.7 为现行版本；暂未提供下载，无需任何操作。安全更新永远免费。",
+  "zh-Hant": "更新通道已開通。版本 1.0.7 為現行版本；暫未提供下載，無需任何操作。保安更新永遠免費。"
+ },
+ "revoke_reason": "",
+ "revoked": false,
+ "rollout_percent": 0,
+ "signature": "lVvVg4fyS799ctWE7npd-orwfOmsHleD04U4CbrETwRzp8OCBdWJbDH3dF4lGX8QlDRY3Ub3AckAIqkftnrlfw",
+ "version": "1.0.7"
+}
